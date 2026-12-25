@@ -1,0 +1,74 @@
+{
+  "name": "omnitask",
+  "version": "1.0.2",
+  "description": "Universal, multi-platform AI software engineering framework. Build once, adapt everywhere.",
+  "type": "module",
+  "bin": {
+    "omnitask": "./bin/omnitask.js"
+  },
+  "main": "./engine/index.js",
+  "exports": {
+    ".": "./engine/index.js",
+    "./adapters": "./adapters/index.js",
+    "./installer": "./installer/index.js",
+    "./mcp-server": "./mcp-server/index.js"
+  },
+  "files": [
+    "bin/",
+    "core/",
+    "skills/",
+    "engine/",
+    "adapters/",
+    "mcp-server/",
+    "installer/",
+    "scripts/",
+    "examples/",
+    "dist/",
+    "README.md",
+    "INSTALLATION.md",
+    "ARCHITECTURE.md",
+    "COMPATIBILITY.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:skills": "node ./scripts/build-skills.js",
+    "build:dist": "node ./scripts/build-dist.js",
+    "build": "node ./scripts/build-skills.js && node ./scripts/build-dist.js",
+    "validate": "node ./scripts/validate-all.js",
+    "test": "node --test tests/*.test.js",
+    "doctor": "node ./bin/omnitask.js doctor",
+    "mcp": "node ./mcp-server/index.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "software-engineering",
+    "mcp",
+    "skills",
+    "antigravity",
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "copilot"
+  ],
+  "author": "OmniTask Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Darsh-Rustagi/omnitask.git"
+  },
+  "homepage": "https://github.com/Darsh-Rustagi/omnitask",
+  "bugs": {
+    "url": "https://github.com/Darsh-Rustagi/omnitask/issues"
+  },
+  "dependencies": {
+    "omnitask": "^0.0.0-stage"
+  }
+}

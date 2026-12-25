@@ -1,0 +1,17 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+coverage/
+.env
+.env.*
+!.env.example
+.omnitask/context/local/
+.omnitask/tasks/*.tmp
+.omnitask/reports/local-*
+tmp/
+dist/
+
+# Point-in-time / internal markdown docs
+COMPATIBILITY.md
+ARCHITECTURE.md
