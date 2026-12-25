@@ -1,0 +1,48 @@
+{
+  "id": "explain",
+  "skillName": "omnitask-explain",
+  "command": "/omnitask/explain",
+  "title": "Explain",
+  "summary": "Explain repository architecture, execution paths, modules, functions, design decisions, and dependencies using direct code evidence and optional diagrams. Read-only. Use for /omnitask/explain.",
+  "mode": "read-only",
+  "mutatesFiles": false,
+  "requiresApprovalFor": [
+    "Creating or modifying repository files"
+  ],
+  "recommendedAgents": ["architect"],
+  "activationHints": [
+    "User asks how a codebase, feature, module, function, or data flow works.",
+    "User invokes /omnitask/explain."
+  ],
+  "inputs": [
+    "Question, symbol, module, file path, or flow to explain.",
+    "Desired depth (high-level overview vs line-by-line trace)."
+  ],
+  "procedure": [
+    "Inspect repository entry points, directory structure, configs, and relevant source files.",
+    "Trace actual execution paths, data transformations, state changes, and error paths.",
+    "Identify key internal and external dependencies and module boundaries.",
+    "Explain why notable design choices appear to exist, separating verified evidence from inference.",
+    "Include clear ASCII or Mermaid diagrams when they clarify non-trivial architecture or flow.",
+    "Answer directly using exact file paths and symbol names grounded in the repository."
+  ],
+  "outputs": [
+    "Evidence-backed explanation tailored to the requested depth.",
+    "Referenced file paths, symbols, and dependency map.",
+    "Optional Mermaid/ASCII architecture or sequence diagram."
+  ],
+  "completionCriteria": [
+    "Every claim cites actual files, functions, or configuration inspected.",
+    "Uncertain design intent is explicitly labeled as inference rather than fact.",
+    "No source files were modified."
+  ],
+  "errorHandling": [
+    "If referenced symbols or files do not exist, state that directly and point to the closest real matches."
+  ],
+  "qualityRequirements": [
+    "Keep explanations concise, structured, and easy to scan.",
+    "Avoid hand-waving; trace real code paths."
+  ],
+  "reportTemplate": "execution-plan.md",
+  "mcpTools": ["inspect_repository", "collect_project_context"]
+}

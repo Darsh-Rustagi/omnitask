@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://omnitask.dev/schemas/task-state.schema.json",
+  "title": "OmniTask Task State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "request", "workflows", "mode", "status", "createdAt", "updatedAt", "steps", "repoSnapshot"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "request": { "type": "string", "minLength": 1 },
+    "workflows": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "mode": { "type": "string", "enum": ["autonomous", "review"] },
+    "status": {
+      "type": "string",
+      "enum": ["PENDING", "IN_PROGRESS", "COMPLETED", "PARTIALLY COMPLETED", "BLOCKED", "FAILED", "NEEDS APPROVAL"]
+    },
+    "platform": { "type": "string" },
+    "createdAt": { "type": "string" },
+    "updatedAt": { "type": "string" },
+    "repoSnapshot": {
+      "type": "object",
+      "properties": {
+        "gitHead": { "type": "string" },
+        "gitBranch": { "type": "string" },
+        "dirtyFiles": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "acceptanceCriteria": { "type": "array", "items": { "type": "string" } },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "workflow", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "workflow": { "type": "string" },
+          "status": { "type": "string", "enum": ["pending", "in_progress", "done", "skipped", "failed", "blocked"] },
+          "owner": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "filesCreated": { "type": "array", "items": { "type": "string" } },
+    "filesModified": { "type": "array", "items": { "type": "string" } },
+    "filesDeleted": { "type": "array", "items": { "type": "string" } },
+    "commandsExecuted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["command", "exitCode"],
+        "properties": {
+          "command": { "type": "string" },
+          "exitCode": { "type": "integer" },
+          "durationMs": { "type": "integer" },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "status": { "type": "string", "enum": ["COMPLETED", "PARTIALLY COMPLETED", "BLOCKED", "FAILED", "NEEDS APPROVAL"] },
+        "checks": { "type": "array", "items": { "type": "object" } },
+        "unresolvedIssues": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  }
+}

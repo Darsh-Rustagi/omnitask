@@ -1,0 +1,51 @@
+{
+  "id": "deploy",
+  "skillName": "omnitask-deploy",
+  "command": "/omnitask/deploy",
+  "title": "Deploy",
+  "summary": "Inspect deployment architecture, validate config and environment variables, run production builds, surface deployment risks, and prepare deployment and rollback instructions. Production deployment always requires explicit user approval. Use for /omnitask/deploy.",
+  "mode": "gated",
+  "mutatesFiles": false,
+  "disableModelInvocation": true,
+  "requiresApprovalFor": [
+    "Any production or staging deployment command",
+    "Publishing packages, container images, or infrastructure mutations",
+    "Modifying live secrets, DNS, or cloud IAM policies"
+  ],
+  "recommendedAgents": ["architect", "security-auditor", "independent-reviewer"],
+  "activationHints": [
+    "User asks to prepare, validate, or execute an application deployment or release.",
+    "User invokes /omnitask/deploy."
+  ],
+  "inputs": [
+    "Target environment (staging/production) and deployment platform.",
+    "Repository deployment manifests and config requirements."
+  ],
+  "procedure": [
+    "Inspect deployment architecture, CI/CD pipelines, Dockerfiles, IaC, hosting manifests, and release scripts.",
+    "Validate configuration files and cross-check required environment variables against docs/examples (never print secret values).",
+    "Run production build and pre-deploy verification checks (tests, lint, typecheck where configured).",
+    "Identify deployment risks (breaking migrations, missing env vars, downtime, security defaults, rollback gaps).",
+    "Prepare step-by-step deployment, smoke-test, monitoring, and rollback instructions.",
+    "STOP and report status NEEDS APPROVAL before executing any live deployment, publish, or cloud mutation."
+  ],
+  "outputs": [
+    "Pre-deployment readiness checklist with actual build/check outputs.",
+    "Identified deployment risks and missing prerequisites.",
+    "Exact deployment, smoke-test, and rollback commands awaiting approval."
+  ],
+  "completionCriteria": [
+    "Build and pre-deploy checks were executed and reported honestly.",
+    "Environment variables verified by name only (no secret values leaked).",
+    "No production deployment executed without explicit user approval."
+  ],
+  "errorHandling": [
+    "If build fails or required configuration is missing, report BLOCKED or FAILED — never bypass checks to deploy."
+  ],
+  "qualityRequirements": [
+    "Always redact secret values in logs and reports.",
+    "Always include a concrete rollback plan before requesting deployment approval."
+  ],
+  "reportTemplate": "task-report.md",
+  "mcpTools": ["inspect_repository", "collect_project_context", "run_project_checks", "verify_task_completion"]
+}

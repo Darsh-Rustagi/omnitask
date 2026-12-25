@@ -1,0 +1,49 @@
+{
+  "id": "refactor",
+  "skillName": "omnitask-refactor",
+  "command": "/omnitask/refactor",
+  "title": "Refactor",
+  "summary": "Reduce complexity and duplication while improving modularity, naming, and readability — strictly preserving intended behavior and verifying with regression tests. Use for /omnitask/refactor.",
+  "mode": "mutating",
+  "mutatesFiles": true,
+  "requiresApprovalFor": [
+    "Breaking public API signatures or changing persistent data schemas"
+  ],
+  "recommendedAgents": ["architect", "builder", "independent-reviewer"],
+  "activationHints": [
+    "User asks to refactor, simplify, modularize, deduplicate, or clean up existing code without changing behavior.",
+    "User invokes /omnitask/refactor."
+  ],
+  "inputs": [
+    "Target files, modules, or architectural smells to improve.",
+    "Constraints and public interfaces that must remain compatible."
+  ],
+  "procedure": [
+    "Check git status and establish baseline behavior by running existing tests before editing.",
+    "Identify concrete complexity, duplication, coupling, naming, or readability issues.",
+    "Plan minimal, incremental structural improvements preserving external behavior.",
+    "Apply refactoring steps cleanly without mixing unrelated feature or bug-fix changes.",
+    "Run regression tests, build, lint, and type checks after refactoring.",
+    "Review the diff to verify behavior preservation and zero unintended contract changes."
+  ],
+  "outputs": [
+    "Cleaner, more modular implementation with unchanged external behavior.",
+    "Baseline and post-refactor test/check results.",
+    "Summary of structural improvements made."
+  ],
+  "completionCriteria": [
+    "Intended external behavior and public contracts are preserved.",
+    "Regression tests pass after the refactor (or gaps reported honestly).",
+    "Diff is focused on structural improvement without unrelated behavior changes."
+  ],
+  "errorHandling": [
+    "If no tests exist covering the target code, add characterization tests first (or notify the user before risky refactors).",
+    "If a regression appears, isolate the offending step and restore intended behavior immediately."
+  ],
+  "qualityRequirements": [
+    "Do not introduce speculative abstractions for single-use code.",
+    "Keep changes incremental and easy to review."
+  ],
+  "reportTemplate": "task-report.md",
+  "mcpTools": ["inspect_repository", "run_project_checks", "verify_task_completion"]
+}

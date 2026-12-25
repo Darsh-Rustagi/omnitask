@@ -1,0 +1,42 @@
+# OmniTask Project Configuration (optional)
+# Schema: core/schemas/config.schema.json
+version: 1
+
+project:
+  name: my-project
+  language: ""
+  framework: ""
+  packageManager: ""
+  description: ""
+
+mode: autonomous
+
+commands:
+  build: []
+  test: []
+  lint: []
+  typecheck: []
+
+constraints: []
+
+protectedDirectories:
+  - .git
+  - node_modules
+
+documentation:
+  paths:
+    - README.md
+    - docs
+  requireSyncCheck: false
+
+verification:
+  requireTests: true
+  requireBuild: false
+  requireLint: false
+  requireTypecheck: false
+  independentReviewerForComplexChanges: true
+  maxRepairAttempts: 3
+
+state:
+  persistent: true
+  minimalMode: false

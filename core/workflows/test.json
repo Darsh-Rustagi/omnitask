@@ -1,0 +1,50 @@
+{
+  "id": "test",
+  "skillName": "omnitask-test",
+  "command": "/omnitask/test",
+  "title": "Test",
+  "summary": "Discover existing test frameworks, identify coverage gaps, write high-signal unit/integration/E2E tests, run them, investigate failures, and report real results and coverage. Use for /omnitask/test or requests to add or run tests.",
+  "mode": "mutating",
+  "mutatesFiles": true,
+  "requiresApprovalFor": [
+    "Running tests that mutate external databases, live services, or production resources"
+  ],
+  "recommendedAgents": ["test-engineer"],
+  "activationHints": [
+    "User asks to generate tests, increase coverage, run test suites, or verify edge cases.",
+    "User invokes /omnitask/test."
+  ],
+  "inputs": [
+    "Target modules, changed files, or entire repository.",
+    "Optional test type focus (unit, integration, e2e) and coverage targets."
+  ],
+  "procedure": [
+    "Discover existing test frameworks, scripts, fixtures, helpers, and CI test commands.",
+    "Inspect existing test suites to understand conventions and identify missing coverage (edge cases, error paths, boundaries).",
+    "Design focused, deterministic, isolated tests for missing or newly changed behavior.",
+    "Implement unit, integration, and E2E tests (where supported) without weakening production code.",
+    "Execute the relevant test suites and capture exact commands, exit codes, pass/fail counts, and coverage if measurable.",
+    "Investigate any test failures to distinguish real bugs from faulty test assumptions.",
+    "Report exact results, coverage numbers (only if actually measured), and remaining untested gaps."
+  ],
+  "outputs": [
+    "Added or updated test files matching repository conventions.",
+    "Actual test execution results with exact counts and exit codes.",
+    "Measured coverage summary (when supported by tooling) and noted gaps."
+  ],
+  "completionCriteria": [
+    "Test suites were actually executed (or exact blocker reported honestly).",
+    "New tests cover happy paths, boundary conditions, and failure scenarios.",
+    "No skipped or weakened tests hiding real failures."
+  ],
+  "errorHandling": [
+    "If tests fail due to a real bug in source code, report the defect clearly (do not hide it) and only fix source code if authorized.",
+    "If an environment limitation blocks E2E tests (e.g., missing browser/DB), mark them BLOCKED/NOT TESTED and explain why."
+  ],
+  "qualityRequirements": [
+    "Never claim tests passed if they were not executed.",
+    "Prefer deterministic assertions over arbitrary sleeps or external network dependencies."
+  ],
+  "reportTemplate": "task-report.md",
+  "mcpTools": ["inspect_repository", "run_project_checks", "verify_task_completion"]
+}

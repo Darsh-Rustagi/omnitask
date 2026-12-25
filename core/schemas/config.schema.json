@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://omnitask.dev/schemas/config.schema.json",
+  "title": "OmniTask Project Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "project"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "language": { "type": "string" },
+        "framework": { "type": "string" },
+        "packageManager": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "commands": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "build": { "type": "array", "items": { "type": "string" } },
+        "test": { "type": "array", "items": { "type": "string" } },
+        "lint": { "type": "array", "items": { "type": "string" } },
+        "typecheck": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["autonomous", "review"]
+    },
+    "constraints": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "protectedDirectories": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "documentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "paths": { "type": "array", "items": { "type": "string" } },
+        "requireSyncCheck": { "type": "boolean" }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "requireTests": { "type": "boolean" },
+        "requireBuild": { "type": "boolean" },
+        "requireLint": { "type": "boolean" },
+        "requireTypecheck": { "type": "boolean" },
+        "independentReviewerForComplexChanges": { "type": "boolean" },
+        "maxRepairAttempts": { "type": "integer", "minimum": 0, "maximum": 10 }
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "persistent": { "type": "boolean" },
+        "minimalMode": { "type": "boolean" }
+      }
+    }
+  }
+}

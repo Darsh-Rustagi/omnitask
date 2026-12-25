@@ -1,0 +1,49 @@
+{
+  "id": "review",
+  "skillName": "omnitask-review",
+  "command": "/omnitask/review",
+  "title": "Review",
+  "summary": "Perform an independent, read-only code or pull-request review focused on logic errors, correctness, edge cases, security, performance, API compatibility, maintainability, regression risks, and test quality. Use for /omnitask/review.",
+  "mode": "read-only",
+  "mutatesFiles": false,
+  "requiresApprovalFor": [
+    "Modifying source files to address review findings"
+  ],
+  "recommendedAgents": ["independent-reviewer", "security-auditor"],
+  "activationHints": [
+    "User asks to review a pull request, diff, commit, branch, or specific module.",
+    "User invokes /omnitask/review."
+  ],
+  "inputs": [
+    "Git diff, branch comparison, PR patch, or target files.",
+    "Optional context or acceptance criteria."
+  ],
+  "procedure": [
+    "Inspect the actual diff and surrounding callers/callees rather than isolated snippets.",
+    "Check logic correctness, boundary conditions, null/empty handling, error propagation, and concurrency hazards.",
+    "Check security implications (input validation, authz, injection, secret handling).",
+    "Check performance implications (loops, I/O, queries, memory).",
+    "Check API and schema compatibility for breaking changes.",
+    "Check maintainability, dead code, and test adequacy.",
+    "Emit actionable, severity-ordered findings with file/line references and concrete fixes.",
+    "Provide a clear verdict (PASS / NEEDS WORK) without modifying source files."
+  ],
+  "outputs": [
+    "Severity-ordered review findings with exact file/line references and actionable remediation.",
+    "Clear review verdict and summary of test/regression risks."
+  ],
+  "completionCriteria": [
+    "Every finding is backed by inspected code evidence.",
+    "Explicit verdict issued honestly based on actual findings.",
+    "No source files were modified."
+  ],
+  "errorHandling": [
+    "If diff or surrounding context is incomplete, explicitly state what was not inspected."
+  ],
+  "qualityRequirements": [
+    "Focus on bugs, risks, and actionable improvements rather than formatting preferences.",
+    "Avoid praising broken code or approving unverified claims."
+  ],
+  "reportTemplate": "audit-report.md",
+  "mcpTools": ["inspect_repository", "inspect_api_contracts", "generate_audit_report"]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "document",
+  "skillName": "omnitask-document",
+  "command": "/omnitask/document",
+  "title": "Document",
+  "summary": "Generate or update README, API, architecture, developer, database, setup, configuration, deployment, changelog, and code documentation strictly grounded in actual implementation. Use for /omnitask/document.",
+  "mode": "mutating",
+  "mutatesFiles": true,
+  "requiresApprovalFor": [
+    "Overwriting substantial existing user-authored documentation with conflicting content"
+  ],
+  "recommendedAgents": ["documentation-engineer"],
+  "activationHints": [
+    "User asks to write, update, or generate READMEs, API docs, architecture guides, setup instructions, changelogs, or code docs.",
+    "User invokes /omnitask/document."
+  ],
+  "inputs": [
+    "Target documentation type(s) and scope.",
+    "Repository path and existing docs."
+  ],
+  "procedure": [
+    "Inspect actual source code, CLI entrypoints, routes/schemas, configs, environment variables, migrations, and scripts.",
+    "Check existing documentation files to preserve voice, structure, and valid user-authored content.",
+    "Verify every command, flag, endpoint, config option, and env var directly against source before writing.",
+    "Draft or update clear, concise documentation (README, API, architecture, setup, config reference, deployment, changelog, or inline docs).",
+    "Add copy-pasteable examples using realistic non-secret placeholders.",
+    "Verify internal links, relative paths, and referenced commands exist in the repository."
+  ],
+  "outputs": [
+    "Created or updated documentation files reflecting the actual implementation.",
+    "Summary of changes and any gaps or unverified claims flagged."
+  ],
+  "completionCriteria": [
+    "Every documented command, flag, API contract, env var, and path matches actual repository files.",
+    "No placeholder secrets or fabricated feature claims.",
+    "Existing user documentation was preserved where valid."
+  ],
+  "errorHandling": [
+    "If code and existing docs contradict each other, do not silently overwrite the docs — switch to sync analysis and request authorization."
+  ],
+  "qualityRequirements": [
+    "Prefer crisp tables, concrete examples, and accurate cross-links over filler prose.",
+    "Document known limitations honestly."
+  ],
+  "reportTemplate": "task-report.md",
+  "mcpTools": ["inspect_repository", "compare_documentation", "inspect_api_contracts"]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "migrate",
+  "skillName": "omnitask-migrate",
+  "command": "/omnitask/migrate",
+  "title": "Migrate",
+  "summary": "Plan, implement, validate, and verify framework, runtime, dependency, API, or database migrations with breaking-change analysis, compatibility strategy, and tested rollback procedures. Use for /omnitask/migrate.",
+  "mode": "mutating",
+  "mutatesFiles": true,
+  "requiresApprovalFor": [
+    "Running destructive or irreversible database migrations against real data",
+    "Executing production cutovers or dropping legacy columns/tables"
+  ],
+  "recommendedAgents": ["architect", "builder", "test-engineer", "independent-reviewer"],
+  "activationHints": [
+    "User asks to upgrade a framework/runtime, migrate databases or schemas, replace a library, or transition API versions.",
+    "User invokes /omnitask/migrate."
+  ],
+  "inputs": [
+    "Source system/version and target system/version.",
+    "Compatibility, downtime, and rollback requirements."
+  ],
+  "procedure": [
+    "Inspect the existing system, versions, dependencies, configs, schemas, and test suite.",
+    "Identify every breaking change, deprecation, data transformation, and compatibility boundary.",
+    "Design a staged migration strategy (prefer expand-and-contract for schemas/APIs) with an explicit rollback plan.",
+    "Create migration steps, scripts, or codemods with safety checks and idempotency where feasible.",
+    "Execute the migration on code/local fixtures and validate data integrity and tests.",
+    "Test rollback steps on an isolated copy/fixture (never production data without approval).",
+    "Document remaining cutover steps, verification checks, and rollback instructions."
+  ],
+  "outputs": [
+    "Breaking-change matrix and staged migration plan.",
+    "Migration scripts/code updates and validation results.",
+    "Tested rollback procedure (or explicit blocker if untestable locally)."
+  ],
+  "completionCriteria": [
+    "Breaking changes and compatibility risks are explicitly mapped.",
+    "Post-migration checks/tests were executed and reported honestly.",
+    "Rollback procedure is documented and tested where possible."
+  ],
+  "errorHandling": [
+    "Never execute irreversible data migrations without explicit user approval and backup verification.",
+    "Stop and report NEEDS APPROVAL before any live database or production cutover."
+  ],
+  "qualityRequirements": [
+    "Prefer reversible, idempotent, zero-downtime migration patterns.",
+    "Verify both forward migration and rollback assumptions."
+  ],
+  "reportTemplate": "task-report.md",
+  "mcpTools": ["inspect_repository", "collect_project_context", "run_project_checks", "verify_task_completion"]
+}

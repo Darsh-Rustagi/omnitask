@@ -1,0 +1,55 @@
+{
+  "id": "build",
+  "skillName": "omnitask-build",
+  "command": "/omnitask/build",
+  "title": "Build",
+  "summary": "Design, implement, integrate, and verify a complete feature or module while respecting existing conventions and preserving unrelated changes. Use for /omnitask/build or requests to implement or build functionality.",
+  "mode": "mutating",
+  "mutatesFiles": true,
+  "requiresApprovalFor": [
+    "Deleting unrelated user files or modifying protected directories",
+    "Adding paid or high-impact external service dependencies",
+    "Pushing, publishing, or deploying changes"
+  ],
+  "recommendedAgents": ["architect", "builder", "test-engineer", "independent-reviewer"],
+  "activationHints": [
+    "User asks to build, implement, add, or wire up a feature, endpoint, UI flow, or module.",
+    "User invokes /omnitask/build or approves an existing execution plan."
+  ],
+  "inputs": [
+    "Feature specification or approved execution plan.",
+    "Repository path, constraints, and optional .omnitask/config.yaml."
+  ],
+  "procedure": [
+    "Check git status and preserve any existing uncommitted changes.",
+    "Inspect existing code, conventions, types, error handling, and test patterns in affected modules.",
+    "Identify the minimal set of files to create or modify and confirm integration points.",
+    "Implement the functionality cleanly with proper input validation, error handling, and edge-case coverage.",
+    "Avoid unrelated rewrites, dead code, placeholder stubs, or speculative abstractions.",
+    "Add or update targeted tests verifying happy paths, edge cases, and failure modes.",
+    "Run relevant build, test, lint, and type checks; diagnose and repair failures within the bounded repair limit.",
+    "Update directly affected documentation and generate an execution report for substantial changes."
+  ],
+  "outputs": [
+    "Working, integrated implementation matching repository conventions.",
+    "Tests covering new behavior and edge cases.",
+    "Actual verification command outputs and final status (COMPLETED / PARTIALLY COMPLETED / FAILED / BLOCKED).",
+    "Updated documentation where behavior or public APIs changed."
+  ],
+  "completionCriteria": [
+    "All acceptance criteria are implemented with real, non-placeholder behavior.",
+    "Relevant build, test, lint, and type checks were executed and results reported honestly.",
+    "Git diff contains no unrelated modifications, secrets, or regressions."
+  ],
+  "errorHandling": [
+    "If a check fails, inspect the exact error, fix the root cause, and re-run within maxRepairAttempts.",
+    "If blocked by missing credentials, external services, or user decisions, stop and report BLOCKED or NEEDS APPROVAL."
+  ],
+  "qualityRequirements": [
+    "No placeholder implementations presented as complete.",
+    "Preserve backward compatibility unless breaking changes are explicitly approved.",
+    "Perform an independent review pass for complex or multi-module changes."
+  ],
+  "reportTemplate": "task-report.md",
+  "mcpTools": ["inspect_repository", "collect_project_context", "run_project_checks", "verify_task_completion"]
+}
