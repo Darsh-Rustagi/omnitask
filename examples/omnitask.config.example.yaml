@@ -1,0 +1,49 @@
+# Example .omnitask/config.yaml
+version: 1
+
+project:
+  name: my-service
+  language: TypeScript
+  framework: Express
+  packageManager: npm
+  description: Example OmniTask project configuration
+
+mode: autonomous
+
+commands:
+  build:
+    - npm run build
+  test:
+    - npm test
+  lint:
+    - npm run lint
+  typecheck:
+    - npx tsc --noEmit
+
+constraints:
+  - Preserve public REST API compatibility for /v1 endpoints
+  - Prefer minimal, well-tested changes
+
+protectedDirectories:
+  - .git
+  - node_modules
+  - migrations/applied
+
+documentation:
+  paths:
+    - README.md
+    - docs/
+    - openapi.json
+  requireSyncCheck: true
+
+verification:
+  requireTests: true
+  requireBuild: true
+  requireLint: true
+  requireTypecheck: true
+  independentReviewerForComplexChanges: true
+  maxRepairAttempts: 3
+
+state:
+  persistent: true
+  minimalMode: false
